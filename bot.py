@@ -4,6 +4,8 @@ import os
 import random
 import re
 import string
+import threading
+from http.server import HTTPServer, BaseHTTPRequestHandler
 from aiogram import Bot, Dispatcher, types
 from aiogram.client.default import DefaultBotProperties
 from aiogram.enums import ParseMode
@@ -471,11 +473,6 @@ async def main():
     print("البوت يعمل الآن بنجاح...")
     await dp.start_polling(bot)
 
-
-if __name__ == "__main__":
-
-import threading
-from http.server import HTTPServer, BaseHTTPRequestHandler
 
 class HealthServer(BaseHTTPRequestHandler):
     def do_GET(self):
